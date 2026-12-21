@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Specimen Field Label Kit v0.2 デモ（試験用）</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "field-gps-quality": "./vendor/field-gps-quality/index.js",
+          "specimen-locale-rules-data": "./vendor/specimen-locale-rules-data/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Specimen Field Label Kit v0.2</h1><p>Try a sample label without sharing your location. Boundaries are fictional. Review free text before sharing.</p><a href="https://github.com/mush-dot-com/specimen-field-label-kit">GitHub</a> · <a href="./licenses.txt">Sources &amp; licenses</a>
+      <p class="subtitle">端末測位 → 地名候補 → 人の確認 → 昆虫標本ラベル短縮（ローカルデモ）</p>
+      <div class="disclaimer" role="note">
+        <strong>注意：</strong>架空境界・架空地名（<code>synthetic</code>）を使用した試験用デモです。
+        実在の採集記録・公式境界データではありません。外部APIへの座標送信・リモートフォント・バックグラウンド測位は行いません。
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Step 1: Capture -->
+      <section class="panel" aria-labelledby="step1-heading">
+        <div class="panel-head">
+          <h2 id="step1-heading">1. 測位（Capture / Quality）</h2>
+          <div class="mode-toggle" role="radiogroup" aria-label="測位モード">
+            <label class="radio-chip">
+              <input type="radio" name="capture-mode" value="synthetic" checked />
+              架空測位モード（テスト用）
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="capture-mode" value="real" />
+              実測位モード（ブラウザ Geolocation）
+            </label>
+          </div>
+        </div>
+
+        <p id="mode-note" class="helper">
+          架空測位モードでは、下のシナリオボタンで測位品質と境界照合を安全に試せます。
+        </p>
+
+        <div id="synthetic-scenarios" class="btn-grid"></div>
+
+        <div class="actions">
+          <button type="button" id="btn-measure" class="primary">この地点を測る</button>
+          <button type="button" id="btn-stop" class="secondary">測位を停止</button>
+          <button type="button" id="btn-manual" class="secondary">位置なしで手入力</button>
+          <span id="capture-status-badge" class="badge badge-neutral">idle</span>
+        </div>
+
+        <div id="measurement-box" class="summary-box" hidden>
+          <h3>測位結果（観測生データ）</h3>
+          <dl class="kv">
+            <dt>品質評価</dt>
+            <dd><span id="eval-status" class="badge"></span> <span id="eval-spread" class="helper"></span></dd>
+            <dt>取得時刻</dt>
+            <dd><code id="meas-time">-</code></dd>
+            <dt>端末推定の水平精度</dt>
+            <dd><code id="meas-accuracy">-</code></dd>
+            <dt>座標（WGS84）</dt>
+            <dd><code id="meas-coords">-</code></dd>
+            <dt>取得元</dt>
+            <dd><code id="meas-source">-</code></dd>
+            <dt>警告 / 理由</dt>
+            <dd><div id="eval-warnings" class="chip-list"></div></dd>
+          </dl>
+          <div class="actions">
+            <button type="button" id="btn-record-fix" class="primary">この観測を記録して候補を見る</button>
+            <button type="button" id="btn-record-weak" class="secondary" hidden>低精度として明示的に採用</button>
+            <button type="button" id="btn-remeasure" class="secondary">再取得</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Resolve -->
+      <section class="panel" aria-labelledby="step2-heading">
+        <h2 id="step2-heading">2. 地名候補（Resolve）</h2>
+        <p class="helper">
+          行政境界と自然地名を分けて表示します。候補は自動確定されず、最寄りの山・点はそこにいた証拠ではありません。
+        </p>
+        <div id="resolve-warnings" class="chip-list"></div>
+        <div class="two-col">
+          <div>
+            <h3>行政地名候補</h3>
+            <div id="admin-candidates" class="card-list">
+              <div class="empty-msg">観測を記録するとローカル境界と照合します。</div>
+            </div>
+          </div>
+          <div>
+            <h3>自然地名候補</h3>
+            <div id="natural-candidates" class="card-list">
+              <div class="empty-msg">観測を記録するとローカル地物と照合します。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Confirmation -->
+      <section class="panel" aria-labelledby="step3-heading">
+        <div class="panel-head">
+          <h2 id="step3-heading">3. 人が地名を確認（Confirmed Locality）</h2>
+          <div class="btn-grid">
+            <button type="button" id="btn-load-fuji" class="secondary small-btn">
+              富士山（架空テスト）
+            </button>
+            <button type="button" id="btn-load-ca" class="secondary small-btn">
+              CA: Mount Robson
+            </button>
+            <button type="button" id="btn-load-us" class="secondary small-btn">
+              US: California
+            </button>
+            <button type="button" id="btn-load-my" class="secondary small-btn">
+              MY: Bukit Merah
+            </button>
+            <button type="button" id="btn-load-vn" class="secondary small-btn">
+              VN: Núi Langbiang
+            </button>
+            <button type="button" id="btn-load-dz" class="secondary small-btn">
+              DZ: Djebel Chélia
+            </button>
+          </div>
+        </div>
+
+        <form id="confirm-form" class="form-grid" novalidate>
+          <div>
+            <label for="in-country-code">国コード</label>
+            <input id="in-country-code" type="text" placeholder="JP" />
+          </div>
+          <div>
+            <label for="in-country-name">国名（英語）</label>
+            <input id="in-country-name" type="text" placeholder="Japan" />
+          </div>
+          <div>
+            <label for="in-country-ja">国名（日本語）</label>
+            <input id="in-country-ja" type="text" placeholder="日本" />
+          </div>
+          <div>
+            <label for="in-admin1">行政1（英語）</label>
+            <input id="in-admin1" type="text" placeholder="Shizuoka Pref." />
+          </div>
+          <div>
+            <label for="in-admin1-ja">行政1（日本語）</label>
+            <input id="in-admin1-ja" type="text" placeholder="静岡県" />
+          </div>
+          <div>
+            <label for="in-admin2">行政2（英語）</label>
+            <input id="in-admin2" type="text" placeholder="Aoba City" />
+          </div>
+          <div>
+            <label for="in-admin2-ja">行政2（日本語）</label>
+            <input id="in-admin2-ja" type="text" placeholder="青葉市" />
+          </div>
+          <div>
+            <label for="in-feature-type">地物種別</label>
+            <select id="in-feature-type">
+              <option value="mountain">mountain</option>
+              <option value="river">river</option>
+              <option value="island">island</option>
+              <option value="locality">locality</option>
+              <option value="municipality">municipality</option>
+              <option value="other">other</option>
+            </select>
+          </div>
+          <div>
+            <label for="in-feature-name">地物名（英語）</label>
+            <input id="in-feature-name" type="text" placeholder="Mount Fuji" />
+          </div>
+          <div>
+            <label for="in-feature-ja">地物名（日本語）</label>
+            <input id="in-feature-ja" type="text" placeholder="富士山" />
+          </div>
+          <div>
+            <label for="in-short-name">登録済み短縮名（任意）</label>
+            <input id="in-short-name" type="text" placeholder="Mt. Fuji" />
+          </div>
+          <div>
+            <label for="in-cardinal">確認済み方角（任意）</label>
+            <select id="in-cardinal">
+              <option value="">なし</option>
+              <option value="north">north (N)</option>
+              <option value="south">south (S)</option>
+              <option value="east">east (E)</option>
+              <option value="west">west (W)</option>
+              <option value="northeast">northeast (NE)</option>
+              <option value="northwest">northwest (NW)</option>
+              <option value="southeast">southeast (SE)</option>
+              <option value="southwest">southwest (SW)</option>
+            </select>
+          </div>
+          <div>
+            <label for="in-site-note">現地注記（英語・任意）</label>
+            <input id="in-site-note" type="text" placeholder="north trailhead" />
+          </div>
+          <div>
+            <label for="in-site-note-ja">現地注記（日本語・任意）</label>
+            <input id="in-site-note-ja" type="text" placeholder="北側登山口" />
+          </div>
+          <div class="span-all">
+            <label for="in-verbatim">元ラベル・現地メモ原文（空白も含めそのまま保持。未入力なら空のまま）</label>
+            <textarea id="in-verbatim" rows="2" placeholder="例:   富士山 "></textarea>
+          </div>
+          <div class="span-all checkbox-row">
+            <label><input id="in-confirmed" type="checkbox" /> この地名と根拠を本人が確認済みにする（未確認なら印刷確定扱いになりません）</label>
+            <label><input id="in-disambig" type="checkbox" /> 同名地物あり（識別に必要な行政階層を保護）</label>
+          </div>
+        </form>
+      </section>
+
+      <!-- Step 4: Format & Export -->
+      <section class="panel" aria-labelledby="step4-heading">
+        <h2 id="step4-heading">4. 印刷用短縮と出力分離（Format / Export）</h2>
+        <div class="format-controls">
+          <label>
+            言語:
+            <select id="opt-lang">
+              <option value="en">English (en)</option>
+              <option value="ja">日本語 (ja)</option>
+            </select>
+          </label>
+          <label class="inline-check">
+            <input id="opt-omit-country" type="checkbox" />
+            国内印刷のため国名を省略（任意）
+          </label>
+          <label>
+            文字数目安（任意）:
+            <input id="opt-max-graphemes" type="text" placeholder="例: 28" />
+          </label>
+        </div>
+
+        <div class="summary-box">
+          <h3>国別略記・保護ルール（World Names Addon v2 / 既定はすべて OFF）</h3>
+          <div class="checkbox-row">
+            <label><input id="opt-policy-print" type="checkbox" /> <code>print_opt_in</code>（CA 伝統的略記 B.C. 等）</label>
+            <label><input id="opt-policy-postal" type="checkbox" /> <code>postal_opt_in</code>（US CA / CA BC 等・国名維持）</label>
+            <label><input id="opt-policy-topo" type="checkbox" /> <code>topographic_style_review</code>（MY Bkt. / VN N. / MX C. 等）</label>
+          </div>
+          <div id="addon-stats" class="helper">追加パック読込中...</div>
+        </div>
+
+        <div id="variants-grid" class="variants-grid"></div>
+
+        <div class="two-col export-grid">
+          <div class="summary-box">
+            <h3>印刷用コピー / 公開向け出力（座標なし）</h3>
+            <p class="helper">共有・コピー前に必ず出力プレビューを確認してください。既定では座標・自然地名・現地注記を含めません（自由入力内の機微情報は完全には自動検出できません）。</p>
+            <div class="checkbox-row">
+              <label><input id="share-hide-feature" type="checkbox" checked /> 公開向けで自然地名を隠す</label>
+              <label><input id="share-hide-note" type="checkbox" checked /> 公開向けで現地注記を隠す</label>
+            </div>
+            <label for="out-share-preview">公開向けプレビュー</label>
+            <pre id="out-share-preview" class="code-box"></pre>
+            <div class="actions">
+              <button type="button" id="btn-copy-print" class="primary">選択中の印刷用表記をコピー</button>
+              <span id="copy-feedback" class="helper"></span>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <h3>台帳向けローカル JSON</h3>
+            <label class="inline-check">
+              <input id="export-include-coords" type="checkbox" />
+              座標を含める（既定は OFF・本人の明示操作時のみ）
+            </label>
+            <pre id="out-json-preview" class="code-box json-box"></pre>
+            <div class="actions">
+              <button type="button" id="btn-copy-json" class="secondary">JSONをコピー</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

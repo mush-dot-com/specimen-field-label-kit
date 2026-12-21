@@ -1,0 +1,182 @@
+{
+  "manifest": {
+    "schemaVersion": "0.1.0",
+    "datasetId": "synthetic-field-geo-v0.1",
+    "dataVersion": "0.1.0-synthetic.1",
+    "sourceDescription": "synthetic: Fictional admin boundaries and natural features for Specimen Field Label Kit v0.1 tests and demo. Not authoritative geographic data.",
+    "redistributionTerms": "synthetic test fixture only; do not use as real geographic boundary or collection record data."
+  },
+  "adminBoundaries": [
+    {
+      "recordId": "rec-admin-001",
+      "adminId": "syn:admin:kurokawa-aoba",
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "countryNameJa": "日本",
+      "admin1": "Kurokawa Pref.",
+      "admin1Ja": "黒川県",
+      "admin2": "Aoba City",
+      "admin2Ja": "青葉市",
+      "ring": [
+        [138.0, 35.0],
+        [138.1, 35.0],
+        [138.1, 35.1],
+        [138.0, 35.1],
+        [138.0, 35.0]
+      ]
+    },
+    {
+      "recordId": "rec-admin-002",
+      "adminId": "syn:admin:kurokawa-minami",
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "countryNameJa": "日本",
+      "admin1": "Kurokawa Pref.",
+      "admin1Ja": "黒川県",
+      "admin2": "Minami Town",
+      "admin2Ja": "南町",
+      "ring": [
+        [138.1, 35.0],
+        [138.2, 35.0],
+        [138.2, 35.1],
+        [138.1, 35.1],
+        [138.1, 35.0]
+      ]
+    },
+    {
+      "recordId": "rec-admin-003",
+      "adminId": "syn:admin:kurokawa-overlap",
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "countryNameJa": "日本",
+      "admin1": "Kurokawa Pref.",
+      "admin1Ja": "黒川県",
+      "admin2": "Sakai Ward",
+      "admin2Ja": "境区",
+      "ring": [
+        [138.0, 35.08],
+        [138.05, 35.08],
+        [138.05, 35.12],
+        [138.0, 35.12],
+        [138.0, 35.08]
+      ]
+    },
+    {
+      "recordId": "rec-admin-004",
+      "adminId": "syn:admin:shirakawa-higashi",
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "countryNameJa": "日本",
+      "admin1": "Shirakawa Pref.",
+      "admin1Ja": "白川県",
+      "admin2": "Higashi Village",
+      "admin2Ja": "東村",
+      "ring": [
+        [138.25, 35.0],
+        [138.35, 35.0],
+        [138.35, 35.1],
+        [138.25, 35.1],
+        [138.25, 35.0]
+      ]
+    }
+  ],
+  "naturalFeatures": [
+    {
+      "recordId": "rec-nat-001",
+      "placeId": "syn:place:mt-aoba",
+      "name": "Mount Aoba",
+      "nameJa": "青葉山",
+      "registeredShortName": "Mt. Aoba",
+      "featureType": "mountain",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Pref.", "Aoba City"],
+      "geometry": {
+        "kind": "point",
+        "lat": 35.05,
+        "lon": 138.05,
+        "searchRadiusM": 1500
+      }
+    },
+    {
+      "recordId": "rec-nat-002",
+      "placeId": "syn:place:kiri-ridge",
+      "name": "Kiri Ridge",
+      "nameJa": "霧尾根",
+      "featureType": "locality",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Pref.", "Aoba City"],
+      "geometry": {
+        "kind": "polygon",
+        "ring": [
+          [138.02, 35.02],
+          [138.04, 35.02],
+          [138.04, 35.04],
+          [138.02, 35.04],
+          [138.02, 35.02]
+        ]
+      }
+    },
+    {
+      "recordId": "rec-nat-003",
+      "placeId": "syn:place:mt-kiri-kurokawa",
+      "name": "Mount Kiri",
+      "nameJa": "霧山",
+      "registeredShortName": "Mt. Kiri",
+      "featureType": "mountain",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Pref.", "Minami Town"],
+      "geometry": {
+        "kind": "point",
+        "lat": 35.05,
+        "lon": 138.15,
+        "searchRadiusM": 1500
+      }
+    },
+    {
+      "recordId": "rec-nat-004",
+      "placeId": "syn:place:mt-kiri-shirakawa",
+      "name": "Mount Kiri",
+      "nameJa": "霧山",
+      "registeredShortName": "Mt. Kiri",
+      "featureType": "mountain",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Shirakawa Pref.", "Higashi Village"],
+      "geometry": {
+        "kind": "point",
+        "lat": 35.05,
+        "lon": 138.3,
+        "searchRadiusM": 1500
+      }
+    },
+    {
+      "recordId": "rec-nat-005",
+      "placeId": "syn:place:kiri-river",
+      "name": "Kiri River",
+      "nameJa": "霧川",
+      "featureType": "river",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Pref.", "Aoba City"],
+      "geometry": {
+        "kind": "point",
+        "lat": 35.06,
+        "lon": 138.06,
+        "searchRadiusM": 1000
+      }
+    },
+    {
+      "recordId": "rec-nat-006",
+      "placeId": "syn:place:north-ridge",
+      "name": "North Ridge",
+      "nameJa": "ノース尾根",
+      "featureType": "locality",
+      "countryCode": "JP",
+      "adminPath": ["JP", "Kurokawa Pref.", "Aoba City"],
+      "geometry": {
+        "kind": "point",
+        "lat": 35.07,
+        "lon": 138.07,
+        "searchRadiusM": 1000
+      }
+    }
+  ]
+}

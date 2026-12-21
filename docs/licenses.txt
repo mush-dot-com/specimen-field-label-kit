@@ -1,0 +1,139 @@
+MIT License
+
+Copyright (c) 2026 BioLabeler contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+# Notices
+
+MIT applies to original code. External data retains its own terms. See [DATA-SOURCES-AND-LICENSES.md](DATA-SOURCES-AND-LICENSES.md).
+
+TypeScript (Apache-2.0), @types/node and undici-types (MIT) are development tools only.
+
+- [field-gps-quality v0.2.0](https://github.com/mush-dot-com/field-gps-quality) — MIT code, retain upstream data notices.
+- [specimen-locale-rules-data v0.2.0](https://github.com/mush-dot-com/specimen-locale-rules-data) — MIT code, retain upstream data notices.
+- [specimen-natural-places-data v0.2.0](https://github.com/mush-dot-com/specimen-natural-places-data) — MIT code, retain upstream data notices.
+
+field-gps-quality
+MIT License
+
+Copyright (c) 2026 BioLabeler contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+# field-gps-quality — Rights and dependencies
+
+Original code and original documentation © 2026 BioLabeler contributors, [MIT](./LICENSE).
+Keep the copyright and permission notice when redistributing copies or substantial portions.
+External content is excluded from this grant. Attribution and upstream conditions travel with any data exports.
+
+## Third-party packages used for development
+
+The following are locked versions, not embedded libraries. The package ships no node_modules. Preserve each upstream license and applicable notices if redistributing development tools separately.
+
+| Package | Version | License |
+|---|---|---|
+| [typescript](https://www.npmjs.com/package/typescript/v/5.9.3) | 5.9.3 | Apache-2.0 |
+| [@types/node](https://www.npmjs.com/package/@types/node/v/22.20.8) | 22.20.8 | MIT |
+| [undici-types](https://www.npmjs.com/package/undici-types/v/6.21.0) | 6.21.0 | MIT |
+
+## BioLabeler packages
+
+No sibling dependencies.
+
+## 2. 実行基盤・標準技術（非同梱）
+
+| 技術・API | ライセンス / 規格 | 用途 |
+|---|---|---|
+| Node.js（検証環境 `v26.15.1`） | **MIT** | テスト実行（`node:test`, `node:assert`）・ローカルデモ配信（`node:http`, `node:fs`） |
+| ECMAScript 2022 | ECMA-262 標準 | コア処理（`src/`） |
+| W3C Geolocation API | W3C 規格 | ブラウザ実測位アダプター（`watchPosition` / `clearWatch`） |
+
+## 3. 外部データ・設計参考
+
+- **同梱外部データ**: **なし**（デモ・テストは架空観測値のみ）
+- **設計参考（コード・データ非同梱）**: QField（測位品質 UI 設計の参考）、GPSTest（報告精度と実誤差の分離概念の参考）。いずれもソースコードのコピーは行っていません。
+
+specimen-locale-rules-data
+MIT License
+
+Copyright (c) 2026 BioLabeler contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+# Data provenance
+
+The [rule table](https://github.com/mush-dot-com/specimen-locale-rules-data/blob/v0.2.0/data/locale-rules-addon.tsv) records short geographical names, abbreviations, editorial policies and references. It comes from BioLabeler's world-names-addon-v2. The source_url field identifies the reference for each record. Review it before using a rule outside its original setting. No original PDFs, maps or specimen records are bundled.
+
+The MIT license covers BioLabeler contributions including original rule annotations, selection and arrangement to the extent owned by contributors. It grants no rights to third-party publications, logos or linked websites. Preserve the source references and check local conditions for downstream use.
+
+specimen-natural-places-data
+MIT License
+
+Copyright (c) 2026 BioLabeler contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+# DATA-SOURCES-AND-LICENSES.md
+
+- 収録データ: [`data/natural-places-addon.tsv.gz`](./data/natural-places-addon.tsv.gz), [`data/natural-places-coverage.tsv`](./data/natural-places-coverage.tsv)
+- 出典: [GeoNames](https://www.geonames.org/export/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。ID 重複除外・国×種別上限（420）・座標除去を実施。
+- 上流説明・指紋: [`data/README.md`](./data/README.md), [`data/input-fingerprints.json`](./data/input-fingerprints.json)
+
+## Data credits
+
+Derived from [GeoNames](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). BioLabeler selected and restructured records, omitting coordinates. Retain attribution, license links and modification notices when reusing these data. No endorsement is implied.
