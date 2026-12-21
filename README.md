@@ -2,18 +2,45 @@
 
 Turn field GPS readings into specimen labels with local boundaries, manual confirmation and privacy controls. Try synthetic locations in your browser.
 
-[Interactive demo](https://mush-dot-com.github.io/specimen-field-label-kit/) · [Download v0.2.0](https://github.com/mush-dot-com/specimen-field-label-kit/releases/tag/v0.2.0) · [Related project](https://github.com/mush-dot-com/specimen-natural-places-data)
+**[Try it in your browser](https://mush-dot-com.github.io/specimen-field-label-kit/)** · [All 7 tools / 用途別一覧](#biolabeler-tools) · [Download v0.2.0](https://github.com/mush-dot-com/specimen-field-label-kit/releases/tag/v0.2.0) · [Related project](https://github.com/mush-dot-com/specimen-natural-places-data)
+
+Load the Mount Fuji sample to compare label formats without granting location access. Boundaries in the demo are fictional.<br>
+富士山のサンプルで表記を比較できます。位置情報の許可は不要です。境界は架空です。
 
 ## Install from GitHub · Node.js 20+
+
+[Open the runnable example / 実行用サンプル](examples/quickstart.mjs)
 
 ```sh
 npm install https://github.com/mush-dot-com/specimen-field-label-kit/releases/download/v0.2.0/specimen-field-label-kit-0.2.0.tgz
 ```
 
+Save as `example.mjs` and run `node example.mjs` after installing in an empty project.<br>
+インストール後、次のコードを `example.mjs` に保存し、`node example.mjs` を実行します。
+
+```js
+import { formatLocality } from "specimen-field-label-kit";
+
+const label = formatLocality({
+  countryCode: "JP", countryName: "Japan", admin1: "Shizuoka Pref.",
+  featureType: "mountain", featureName: "Mount Fuji",
+  confirmed: true, disambiguationRequired: false,
+  source: { datasetId: "example", dataVersion: "1", recordId: "sample" }
+}, "standard");
+console.log(label.text);
+```
+
+Expected output / 実行結果
+
+```text
+Japan, Shizuoka Pref., Mt. Fuji
+```
+
+### Development / 開発用
+
 From a source checkout run `npm ci`, `npm run typecheck` and `npm test`. Keep sensitive collecting sites out of public issues.
 
 [MIT for original code](LICENSE) · [Data sources and terms](DATA-SOURCES-AND-LICENSES.md) · [Notices](THIRD-PARTY-LICENSES.md)
-
 
 > **English summary follows below the Japanese section.**
 
@@ -31,7 +58,7 @@ From a source checkout run `npm ci`, `npm run typecheck` and `npm test`. Keep se
 - 付属 `fixtures/synthetic-geo-dataset.json` はすべて架空データ（`sourceKind: "synthetic"`）です。実境界データの確認状況は [MANUAL-VERIFICATION-CHECKLIST.md](./MANUAL-VERIFICATION-CHECKLIST.md) を参照してください（すべて未確認）。
 - `natural-index.ts` の `searchByName` は文字検索専用であり、距離計算や近傍順位付けには使用しません。
 
-## 最短の入出力例
+## 境界データを使う応用例（入力データは別途用意）
 
 ```ts
 import {
@@ -72,7 +99,6 @@ const share = createPublicSharePayload(confirmedRecord, variants.compact);
 - `0.2.0` の破壊的変更: `printReady` 厳格化、`createPublicSharePayload` 既定マスク化。詳細は [CHANGELOG.md](./CHANGELOG.md)。
 - 制限: 本番全球境界データ・外部リバースジオコーディング・フォント実寸自動計測・バックグラウンド測位はスコープ外。自由入力文字列内の機微情報・座標表記は完全自動検出できないため共有前プレビューが必須です。
 
-
 ## 導入・テスト・デモ
 
 ```powershell
@@ -88,7 +114,6 @@ npm run demo
 ## 変更履歴・問い合わせ先
 - 変更履歴: [CHANGELOG.md](./CHANGELOG.md)
 
-
 ---
 
 ## English Summary
@@ -101,3 +126,16 @@ npm run demo
 - **Safe public-share defaults (`0.2.0`)**: `createPublicSharePayload` defaults to `hideNaturalFeature: true` and `hideSiteNote: true`, builds from an allowlist-only record (omitting raw coordinate fields and `verbatimText`; review all free text), and preserves `language`, `omitCountryForDomestic`, and optional `formatOptions`. Always show a preview before sharing.
 - **Verification**: `npm run typecheck && npm run build && npm test`. Bundled fixtures are synthetic (`sourceKind: "synthetic"`); real-boundary, browser UI, smartphone GNSS, and 20 mm print checks remain **unverified** (see [MANUAL-VERIFICATION-CHECKLIST.md](./MANUAL-VERIFICATION-CHECKLIST.md)).
 
+## BioLabeler tools
+
+Choose by task. Each demo works with sample data. Please keep real collecting sites out of public issues.
+
+| Task / 用途 | Source / コード | Try / 体験 |
+|---|---|---|
+| Check browser GPS readings · GPS測位の品質判定 | [field-gps-quality](https://github.com/mush-dot-com/field-gps-quality) | [Demo](https://mush-dot-com.github.io/field-gps-quality/demo/) |
+| Format a field label · 採集ラベルの作成 | **specimen-field-label-kit** | [Demo](https://mush-dot-com.github.io/specimen-field-label-kit/) |
+| Expand label abbreviations · 地名略語の展開 | [specimen-locality-expander](https://github.com/mush-dot-com/specimen-locality-expander) | [Demo](https://mush-dot-com.github.io/specimen-locality-expander/) |
+| Look up regional rules · 国別ルールの確認 | [specimen-locale-rules-data](https://github.com/mush-dot-com/specimen-locale-rules-data) | [Demo](https://mush-dot-com.github.io/specimen-locale-rules-data/) |
+| Trace a historical locality · 旧地名の照合 | [specimen-locality-kit](https://github.com/mush-dot-com/specimen-locality-kit) | [Demo](https://mush-dot-com.github.io/specimen-locality-kit/) |
+| Inspect historical evidence · 旧地名の根拠資料 | [specimen-world-history-data](https://github.com/mush-dot-com/specimen-world-history-data) | [Demo](https://mush-dot-com.github.io/specimen-world-history-data/) |
+| Check natural feature coverage · 山・川などの収録範囲 | [specimen-natural-places-data](https://github.com/mush-dot-com/specimen-natural-places-data) | [Demo](https://mush-dot-com.github.io/specimen-natural-places-data/) |
