@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Include the linked quickstart example in the package and test README links.
+
 All notable changes to `specimen-field-label-kit` are documented in this file.
 
 ## [0.2.0] - 2026-12-21
